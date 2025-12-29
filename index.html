@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidatures App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+<h1>Candidatures</h1>
+<p>Tableau de gestion de candidatures pour une recherche d'alternance</p>
+    </header>
+
+
+    <main>
+        <section>
+            <h2>Ajouter une candidature</h2>
+            <form id="candidature-form" class="candidature-form">
+                <label for="name">Nom de l'entreprise</label>
+                <input type="text" id="name" name="name" required>
+                <label for="poste">Intitulé du poste</label>
+                <input type="text" id="poste" name="poste" required>
+                <label for="statut">Statut de la candidature</label>
+            <select name="statut" id="statut" required>
+                <option value="">--Choisir--</option>
+                <option value="envoyée">Envoyé</option>
+                <option value="entretien">Entretien</option>
+                <option value="refusée">Refusée</option>
+            </select>
+            <button type="submit">Ajouter</button>
+            </form>
+        </section>
+
+<article>
+    <h2>Liste des candidatures</h2>
+    <ul>
+<!-- Les candidatures seront injectées ici en JavaScript -->
+    </ul>
+</article>
+
+
+    </main>
+
+
+    <footer>
+<p>© 2025 Candidature App - Nassima Mehdi</p> 
+    </footer>
+<script src="app.js">  </script>
+</body>
+
+</html>
