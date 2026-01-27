@@ -1,40 +1,56 @@
 const form = document.getElementById('candidature-form');
-const listCandidatures = document.querySelector('ul');
+const list = document.getElementById('candidatures-list');
+const emptyMessage = document.getElementById('empty-message');
 
-const candidatures = [];
+let candidatures = JSON.parse(localStorage.getItem('candidatures')) || [];
 
-form.addEventListener('submit', function (e) {
+function saveToStorage() {
+  localStorage.setItem('candidatures', JSON.stringify(candidatures));
+}
+
+function renderCandidatures() {
+  list.innerHTML = '';
+  emptyMessage.style.display = candidatures.length === 0 ? 'block' : 'none';
+
+  candidatures.forEach((candidature, index) => {
+    const li = document.createElement('li');
+
+    const info = document.createElement('div');
+    info.classList.add('candidature-info');
+
+    info.innerHTML = `
+      <strong>${candidature.entreprise}</strong>
+      <span>${candidature.poste}</span>
+      <span class="statut ${candidature.statut}">${candidature.statut}</span>
+    `;
+
+    const btnDelete = document.createElement('button');
+    btnDelete.textContent = 'Supprimer';
+    btnDelete.classList.add('delete-btn');
+
+    btnDelete.addEventListener('click', () => {
+      candidatures.splice(index, 1);
+      saveToStorage();
+      renderCandidatures();
+    });
+
+    li.appendChild(info);
+    li.appendChild(btnDelete);
+    list.appendChild(li);
+  });
+}
+
+form.addEventListener('submit', (e) => {
   e.preventDefault();
 
   const entreprise = document.getElementById('name').value;
   const poste = document.getElementById('poste').value;
   const statut = document.getElementById('statut').value;
 
-  // objet candidature
-  const candidature = { entreprise, poste, statut };
-  candidatures.push(candidature);
-
-  // création du li
-  const li = document.createElement('li');
-  li.textContent = `${entreprise} - ${poste} : ${statut} `;
-
-  // bouton supprimer
-  const btnDelete = document.createElement('button');
-  btnDelete.textContent = 'Supprimer';
-
-  // événement suppression
-  btnDelete.addEventListener('click', function () {
-    // supprimer du DOM
-    li.remove();
-
-    // supprimer du tableau
-    const index = candidatures.indexOf(candidature);
-    candidatures.splice(index, 1);
-  });
-
-  // assemblage
-  li.appendChild(btnDelete);
-  listCandidatures.appendChild(li);
-
+  candidatures.push({ entreprise, poste, statut });
+  saveToStorage();
+  renderCandidatures();
   form.reset();
 });
+
+renderCandidatures();

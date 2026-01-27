@@ -2,85 +2,130 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-html, body {
-    height: 100%;
-    margin: 0;
-}
-body {
-    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
-    background-color: #F8F6F5; /* fallback */
-background-image: url("img/background.png");
-background-size: cover;
-background-position: center;
-background-repeat: no-repeat;
-color: #7A6D69;
-padding: 20px;
-display: flex;
-flex-direction: column;
-}
-
-header {
+  }
+  
+  body {
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background-color: #F8F6F5;
+    background-image: url("img/background.png");
+    background-size: cover;
+    background-position: center;
+    color: #7A6D69;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  header {
     text-align: center;
     margin-bottom: 30px;
-}
-
-header h1 {
+  }
+  
+  header h1 {
     font-size: 2rem;
-    margin-bottom: 20px;
-}
-header p {
-    font-size: 1rem;
+    margin-bottom: 10px;
+  }
+  
+  header p {
     color: #BA8372;
-}
-
-footer {
-    text-align: center;
-    margin-top: 40px;
-    font-size: 0.9rem;
-    color: #BA8372;
-    padding: 20px;
-}
-main {
+  }
+  
+  main {
     flex: 1;
-}
-main section,
-main article {
+  }
+  
+  section,
+  article {
     background-color: rgba(255, 255, 255, 0.95);
     max-width: 800px;
-    margin: auto;
+    margin: 0 auto 20px;
     padding: 20px;
-    margin-bottom: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
-form {
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  }
+  
+  form {
     display: flex;
     flex-direction: column;
     gap: 10px;
-}
-form label {
-    margin-top: 10px;
-    margin-bottom: 5px;
+  }
+  
+  form label {
     font-weight: bold;
-}
-form input, form select, form button {
-    padding: 8px;
+  }
+  
+  form input,
+  form select,
+  form button {
+    padding: 10px;
     font-size: 1rem;
+    border-radius: 6px;
     border: 1px solid #ccc;
-    border-radius: 4px;
-}
-form button {
+  }
+  
+  form button {
     margin-top: 15px;
     background-color: #72A598;
-    color: #fff;
+    color: white;
     border: none;
     cursor: pointer;
-}
-form button:hover {
-    background-color: #4DA8A1; 
-}
-ul {
+  }
+  
+  form button:hover {
+    background-color: #4DA8A1;
+  }
+  
+  ul {
     list-style: none;
-
-}
+    margin-top: 15px;
+  }
+  
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #F2EFEE;
+    padding: 12px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+  
+  .candidature-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .statut {
+    font-weight: bold;
+  }
+  
+  .envoyée { color: #6C757D; }
+  .relance { color: #E67E22; }
+  .entretien { color: #2ECC71; }
+  .refusée { color: #E74C3C; }
+  
+  .delete-btn {
+    background-color: transparent;
+    border: none;
+    color: #E74C3C;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  
+  .delete-btn:hover {
+    text-decoration: underline;
+  }
+  
+  #empty-message {
+    margin-top: 10px;
+    font-style: italic;
+    color: #999;
+  }
+  
+  footer {
+    text-align: center;
+    margin-top: 30px;
+    color: #BA8372;
+  }
