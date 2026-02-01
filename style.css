@@ -57,12 +57,19 @@
   
   form input,
   form select,
+  form textarea,
   form button {
     padding: 10px;
     font-size: 1rem;
     border-radius: 6px;
     border: 1px solid #ccc;
   }
+
+form textarea {
+  resize: vertical;
+  font-family: inherit;
+}
+
   
   form button {
     margin-top: 15px;
@@ -96,6 +103,13 @@
     flex-direction: column;
     gap: 4px;
   }
+
+  .candidature-info em {
+    margin-top: 6px;
+    font-size: 0.9rem;
+    color: #8E8E8E;
+  }
+  
   
   .statut {
     font-weight: bold;
@@ -111,10 +125,13 @@
     border: none;
     color: #E74C3C;
     cursor: pointer;
-    font-size: 0.9rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    line-height: 1;
   }
   
   .delete-btn:hover {
+    color: #C0392B;
     text-decoration: underline;
   }
   

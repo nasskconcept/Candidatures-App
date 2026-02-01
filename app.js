@@ -22,10 +22,11 @@ function renderCandidatures() {
       <strong>${candidature.entreprise}</strong>
       <span>${candidature.poste}</span>
       <span class="statut ${candidature.statut}">${candidature.statut}</span>
+        ${candidature.commentaire ? `<em>${candidature.commentaire}</em>` : ''}
     `;
 
     const btnDelete = document.createElement('button');
-    btnDelete.textContent = 'Supprimer';
+    btnDelete.textContent = 'x';
     btnDelete.classList.add('delete-btn');
 
     btnDelete.addEventListener('click', () => {
@@ -43,11 +44,12 @@ function renderCandidatures() {
 form.addEventListener('submit', (e) => {
   e.preventDefault();
 
+  const commentaire = document.getElementById('commentaire').value;
   const entreprise = document.getElementById('name').value;
   const poste = document.getElementById('poste').value;
   const statut = document.getElementById('statut').value;
 
-  candidatures.push({ entreprise, poste, statut });
+  candidatures.push({ entreprise, poste, statut, commentaire });
   saveToStorage();
   renderCandidatures();
   form.reset();
