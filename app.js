@@ -19,9 +19,11 @@ function renderCandidatures() {
     info.classList.add('candidature-info');
 
     info.innerHTML = `
-      <strong>${candidature.entreprise}</strong>
-      <span>${candidature.poste}</span>
-      <span class="statut ${candidature.statut}">${candidature.statut}</span>
+    <strong>${candidature.entreprise}</strong>
+<span>${candidature.poste}</span>
+<span class="statut ${candidature.statut}">
+${candidature.statut} – ${candidature.date}
+</span>
         ${candidature.commentaire ? `<em>${candidature.commentaire}</em>` : ''}
     `;
 
@@ -44,12 +46,13 @@ function renderCandidatures() {
 form.addEventListener('submit', (e) => {
   e.preventDefault();
 
-  const commentaire = document.getElementById('commentaire').value;
-  const entreprise = document.getElementById('name').value;
-  const poste = document.getElementById('poste').value;
-  const statut = document.getElementById('statut').value;
+const commentaire = document.getElementById('commentaire').value;
+const entreprise = document.getElementById('name').value;
+const poste = document.getElementById('poste').value;
+const statut = document.getElementById('statut').value;
+const date = document.getElementById('date').value;
 
-  candidatures.push({ entreprise, poste, statut, commentaire });
+candidatures.push({ entreprise, poste, statut, date, commentaire });
   saveToStorage();
   renderCandidatures();
   form.reset();
