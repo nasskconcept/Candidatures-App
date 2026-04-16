@@ -1,152 +1,243 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
-  
-  body {
-    font-family: 'Trebuchet MS', Arial, sans-serif;
-    background-color: #F8F6F5;
-    background-image: url("img/background.png");
-    background-size: cover;
-    background-position: center;
-    color: #7A6D69;
-    padding: 20px;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  
-  header {
-    text-align: center;
-    margin-bottom: 30px;
-  }
-  
-  header h1 {
-    font-size: 2rem;
-    margin-bottom: 10px;
-  }
-  
-  header p {
-    color: #BA8372;
-  }
-  
-  main {
-    flex: 1;
-  }
-  
-  section,
-  article {
-    background-color: rgba(255, 255, 255, 0.95);
-    max-width: 800px;
-    margin: 0 auto 20px;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-  }
-  
-  form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  
-  form label {
-    font-weight: bold;
-  }
-  
-  form input,
-  form select,
-  form textarea,
-  form button {
-    padding: 10px;
-    font-size: 1rem;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-  }
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Trebuchet MS', Arial, sans-serif;
+  background-color: #F8F6F5;
+  background-image: url("img/background.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  color: #7A6D69;
+  padding: 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+header h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+header p {
+  color: #BA8372;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+}
+
+section,
+article {
+  background-color: rgba(255, 255, 255, 0.95);
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto 20px;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+form label {
+  font-weight: bold;
+}
+
+form input,
+form select,
+form textarea,
+form button {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
 
 form textarea {
   resize: vertical;
   font-family: inherit;
+  min-height: 100px;
 }
 
-  
-  form button {
-    margin-top: 15px;
-    background-color: #72A598;
-    color: white;
-    border: none;
-    cursor: pointer;
+form button {
+  margin-top: 15px;
+  background-color: #72A598;
+  color: white;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+form button:hover {
+  background-color: #4DA8A1;
+}
+
+ul {
+  list-style: none;
+  margin-top: 15px;
+}
+
+li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  background-color: #F2EFEE;
+  padding: 16px;
+  padding-right: 40px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+}
+
+.candidature-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+}
+
+.candidature-info em {
+  margin-top: 6px;
+  font-size: 0.9rem;
+  color: #8E8E8E;
+  word-break: break-word;
+}
+
+.statut {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.envoyée {
+  color: #6C757D;
+}
+
+.relance {
+  color: #E67E22;
+}
+
+.entretien {
+  color: #2ECC71;
+}
+
+.refusée {
+  color: #E74C3C;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background-color: transparent;
+  border: none;
+  color: #E74C3C;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.delete-btn:hover {
+  color: #C0392B;
+  text-decoration: underline;
+}
+
+#empty-message {
+  margin-top: 10px;
+  font-style: italic;
+  color: #999;
+}
+
+footer {
+  text-align: center;
+  margin-top: 30px;
+  color: #BA8372;
+}
+
+/* Tablette */
+@media screen and (max-width: 768px) {
+  body {
+    padding: 15px;
   }
-  
-  form button:hover {
-    background-color: #4DA8A1;
+
+  header h1 {
+    font-size: 1.7rem;
   }
-  
-  ul {
-    list-style: none;
-    margin-top: 15px;
+
+  section,
+  article {
+    padding: 18px;
   }
-  
+
   li {
-    position: relative;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: #F2EFEE;
-    padding: 12px;
-    border-radius: 6px;
-    margin-bottom: 10px;
-  }
-  
-  .candidature-info {
-    display: flex;
     flex-direction: column;
-    gap: 4px;
+    align-items: flex-start;
+  }
+
+  .statut {
+    white-space: normal;
+  }
+}
+
+/* Mobile */
+@media screen and (max-width: 480px) {
+  body {
+    padding: 10px;
+  }
+
+  header {
+    margin-bottom: 20px;
+  }
+
+  header h1 {
+    font-size: 1.4rem;
+  }
+
+  header p {
+    font-size: 0.95rem;
+  }
+
+  section,
+  article {
+    padding: 15px;
+    border-radius: 8px;
+  }
+
+  form input,
+  form select,
+  form textarea,
+  form button {
+    font-size: 0.95rem;
+    padding: 9px;
+  }
+
+  li {
+    padding: 14px;
+    padding-right: 36px;
   }
 
   .candidature-info em {
-    margin-top: 6px;
-    font-size: 0.9rem;
-    color: #8E8E8E;
+    font-size: 0.85rem;
   }
-  
-  
-  .statut {
-    font-weight: bold;
-  }
-  
-  .envoyée { color: #6C757D; }
-  .relance { color: #E67E22; }
-  .entretien { color: #2ECC71; }
-  .refusée { color: #E74C3C; }
-  
-  .delete-btn {
-    position: absolute;
-    top: 8px;
-    right: 10px;
-    background-color: transparent;
-    border: none;
-    color: #E74C3C;
-    cursor: pointer;
-    font-size: 1rem;
-    font-weight: bold;
-    line-height: 1;
-  }
-  
-  .delete-btn:hover {
-    color: #C0392B;
-    text-decoration: underline;
-  }
-  
-  #empty-message {
-    margin-top: 10px;
-    font-style: italic;
-    color: #999;
-  }
-  
+
   footer {
-    text-align: center;
-    margin-top: 30px;
-    color: #BA8372;
+    font-size: 0.9rem;
   }
+}
